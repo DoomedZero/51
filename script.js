@@ -3,39 +3,29 @@ const coin = document.getElementById('coin');
 
 let clogs = [];
 let csno = 0;
-let hc = 0;
-let tc = 0;
+let cCounts = [0, 0];
 
 function tossCoin(probability) {
 
-    csno = csno + 1;
+    csno++;
 
     const num = Math.random();
-
-    const result = num < probability;
-    if (result) hc = hc + 1
-    else tc = tc + 1
+    const result = num < probability ? 0 : 1;
+    cCounts[result]++;
 
     pushCLog(csno, num, result);
-
-    updateCProb(csno);
+    updateCProb();
 
     return result;
-
 }
 
 
-function updateCProb(csno) {
+function updateCProb() {
 
-    const hp = hc / csno;
-    const tp = tc / csno;
-
-    const hr = document.getElementById('hp');
-    const tr = document.getElementById('tp');
-
-    hr.textContent = hp.toFixed(7);
-    tr.textContent = tp.toFixed(7);
-
+    const cells = document.querySelectorAll('.cpr');
+    cells.forEach((cell, index) => {
+        cell.textContent = (cCounts[index] / csno).toFixed(7);
+    })
 }
 
 function pushCLog(csno, num, res) {
@@ -57,72 +47,38 @@ function pushCLog(csno, num, res) {
 
 tossButton.addEventListener('click', () => {
 
-    const testRow = document.getElementById('test-row-coin');
-    if (testRow) testRow.remove();
-
     coin.textContent = tossCoin(0.50) ? 'H' : 'T';
-
 })
+
+//
+// DICE
+//
 
 const rollButton = document.getElementById('roll-button');
 const dice = document.getElementById('dice');
 
 let dlogs = [];
 let dsno = 0;
-
-let c1 = 0;
-let c2 = 0;
-let c3 = 0;
-let c4 = 0;
-let c5 = 0;
-let c6 = 0;
+let dCounts = [0, 0, 0, 0, 0, 0];
 
 function rollDice() {
 
-    dsno = dsno + 1;
+    dsno++;
 
     const num = Math.random();
-
-    let result = 0;
-
-    if (num > 0 && num < 0.167) {
-        result = 1;
-        c1 = c1 + 1;
-    };
-    if (num > 0.167 && num < 0.334) {
-        result = 2;
-        c2 = c2 + 1;
-    }
-    if (num > 0.334 && num < 0.501) {
-        result = 3;
-        c3 = c3 + 1;
-    }
-    if (num > 0.501 && num < 0.668) {
-        result = 4;
-        c4 = c4 + 1;
-    }
-    if (num > 0.668 && num < 0.835) {
-        result = 5;
-        c5 = c5 + 1;
-    }
-    if (num > 0.835 && num < 1) {
-        result = 6;
-        c6 = c6 + 1;
-    }
+    const index = Math.floor(num * 6);
+    const result = index + 1;
+    dCounts[index]++;
 
     pushDLog(dsno, num, result);
-
-    updateDProb(dsno);
+    updateDProb();
 
     return result;
-
 }
 
 function pushDLog(dsno, num, res) {
 
     dlogs.push({ dsno, num, res });
-
-    console.log(dlogs)
 
     const tbody = document.getElementById('dtbody');
     const newRow = tbody.insertRow(-1);
@@ -134,26 +90,19 @@ function pushDLog(dsno, num, res) {
     csnoCell.textContent = dsno;
     numCell.textContent = num.toFixed(7);
     resCell.textContent = res;
-
 }
 
-function updateDProb(dsno) {
+function updateDProb() {
 
-    const values = [c1, c2, c3, c4, c5, c6];
-    const cells = document.querySelectorAll('.dp');
+    const cells = document.querySelectorAll('.dpr');
 
-    cells.forEach((cell,index) => {
-        cell.textContent = ( values[index] / dsno ).toFixed(7);
-    }) 
+    cells.forEach((cell, index) => {
+        cell.textContent = (dCounts[index] / dsno).toFixed(7);
+    })
 }
 
 rollButton.addEventListener('click', () => {
 
-    const testRow = document.getElementById('test-row-dice');
-    if (testRow) testRow.remove();
-
-    const r = rollDice();
-
-    dice.textContent = r;
+    dice.textContent = rollDice();
 
 })

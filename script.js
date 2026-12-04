@@ -118,31 +118,6 @@ function rollDice() {
 
 }
 
-function updateDProb(dsno) {
-
-    const p1 = c1 / dsno;
-    const p2 = c2 / dsno;
-    const p3 = c3 / dsno;
-    const p4 = c4 / dsno;
-    const p5 = c5 / dsno;
-    const p6 = c6 / dsno;
-
-    const p1r = document.getElementById('p1');
-    const p2r = document.getElementById('p2');
-    const p3r = document.getElementById('p3');
-    const p4r = document.getElementById('p4');
-    const p5r = document.getElementById('p5');
-    const p6r = document.getElementById('p6');
-
-    p1r.textContent = p1.toFixed(7);
-    p2r.textContent = p2.toFixed(7);
-    p3r.textContent = p3.toFixed(7);
-    p4r.textContent = p4.toFixed(7);
-    p5r.textContent = p5.toFixed(7);
-    p6r.textContent = p6.toFixed(7);
-
-}
-
 function pushDLog(dsno, num, res) {
 
     dlogs.push({ dsno, num, res });
@@ -160,6 +135,16 @@ function pushDLog(dsno, num, res) {
     numCell.textContent = num.toFixed(7);
     resCell.textContent = res;
 
+}
+
+function updateDProb(dsno) {
+
+    const values = [c1, c2, c3, c4, c5, c6];
+    const cells = document.querySelectorAll('.dp');
+
+    cells.forEach((cell,index) => {
+        cell.textContent = ( values[index] / dsno ).toFixed(7);
+    }) 
 }
 
 rollButton.addEventListener('click', () => {

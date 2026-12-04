@@ -8,6 +8,26 @@ body {
     font-family: "JetBrains Mono", monospace;
 }
 
+header {
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+}
+
+a {
+    all: unset;
+    cursor: pointer;
+    border-bottom: 5px dotted transparent;
+    line-height: 1.1;
+    padding-bottom: 2px;
+}
+
+a:hover {
+    border-color: black;
+}
+
 .math {
     font-family: "Noto Sans Math", sans-serif;
 }
@@ -43,7 +63,6 @@ button {
     display: flex;
     justify-content: space-around;
     align-items: start;
-    gap: 24px;
 }
 
 .cell {
@@ -51,6 +70,10 @@ button {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+[data-row="1"] {
+    padding: 0;
 }
 
 [data-column="2"] {

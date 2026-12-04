@@ -8,6 +8,50 @@ body {
     font-family: "JetBrains Mono", monospace;
 }
 
+button {
+    all: unset;
+    outline: revert;
+    cursor: pointer;
+    font: inherit;
+    padding: 12px;
+    border-radius: 2px;
+}
+
 .math {
     font-family: "Noto Sans Math", sans-serif;
+}
+
+.hero {
+    height: 90vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.coin {
+    border: 8px solid gold;
+    border-radius: 50%;
+    background-color: goldenrod;
+    height: 80px;
+    width: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.toss-button {
+    background-color: lightblue;
+}
+
+.toss-button:hover {
+    background-color: skyblue;
+}
+
+.toss-button:active {
+    background-color: lightblue;
 }

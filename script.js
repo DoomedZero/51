@@ -34,8 +34,8 @@ function updateProb(sno) {
     const hr = document.getElementById('hp');
     const tr = document.getElementById('tp');
 
-    hr.textContent = hp.toFixed(7) ;
-    tr.textContent = tp.toFixed(7) ;
+    hr.textContent = hp.toFixed(7);
+    tr.textContent = tp.toFixed(7);
 
 }
 
@@ -58,12 +58,8 @@ function pushLog(sno, num, res) {
 
 tossButton.addEventListener('click', () => {
 
-    const testRow = document.querySelectorAll('.test-row');
-    testRow.forEach(testRow => {
-        if (testRow) {
-            testRow.remove();
-        }
-    })
+    const testRow = document.getElementById('test-row');
+    if (testRow) testRow.remove();
 
     coin.textContent = chance(0.50) ? 'H' : 'T';
 

@@ -15,31 +15,59 @@
 
 <body>
 
-    <div class="hero">
+    <div class="hero usn">
 
-        <span class="coin" id="coin">H</span>
+        <div class="cell" id="cell-1">
+            <table>
 
-        <button id="toss-button">Toss</button>
+                <thead>
+                    <th>Side</th>
+                    <th>Probability</th>
+                </thead>
 
-        <table class="log-table">
+                <tbody>
+                    <tr>
+                        <td>Heads</td>
+                        <td class="test-row" id="heads-probabilty">Toss the coin!</td>
+                    </tr>
+                    <tr>
+                        <td>Tails</td>
+                        <td class="test-row" id="tails-probability">Toss the coin!</td>
+                    </tr>
+                </tbody>
 
-            <thead>
-                <th>Sno</th>
-                <th>Number</th>
-                <th>Result</th>
-            </thead>
+            </table>
+        </div>
 
-            <tbody id="tbody">
+        <div class="cell" id="cell-2">
 
-                <tr id="test-row">
-                    <td colspan="3">
-                        Toss the coin!
-                    </td>
-                </tr>
+            <span class="coin" id="coin">?</span>
+            <button id="toss-button">Toss</button>
 
-            </tbody>
+        </div>
 
-        </table>
+        <div class="cell table-wrapper" id="cell-3">
+
+            <table>
+
+                <thead>
+                    <th>Sno</th>
+                    <th>Number</th>
+                    <th>Result</th>
+                </thead>
+
+                <tbody id="tbody">
+
+                    <tr class="test-row">
+                        <td colspan="3">
+                            Toss the coin!
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </div>
 
     </div>
 

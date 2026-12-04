@@ -44,11 +44,12 @@ function pushLog(sno, num, res) {
 
 tossButton.addEventListener('click', () => {
 
-    const testRow = document.getElementById('test-row');
-
-    if (testRow) {
-        testRow.remove();
-    }
+    const testRow = document.querySelectorAll('.test-row');
+    testRow.forEach(testRow => {
+        if (testRow) {
+            testRow.remove();
+        }
+    })
 
     coin.textContent = chance(0.50) ? 'H' : 'T';
 

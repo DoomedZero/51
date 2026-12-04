@@ -17,6 +17,18 @@ button {
     border-radius: 2px;
 }
 
+.btn {
+    background-color: lightblue;
+}
+
+.btn:hover {
+    background-color: skyblue;
+}
+
+.btn:active {
+    background-color: lightblue;
+}
+
 .usn {
     user-select: none;
 }
@@ -25,49 +37,16 @@ button {
     font-family: "Noto Sans Math", sans-serif;
 }
 
-.hero {
-    margin-top: 120px;
+.exp {
+    padding-top: 10vh;
+    height: 100vh;
     display: flex;
     justify-content: space-around;
-    align-items: center;
+    align-items: start;
     gap: 24px;
 }
 
-#cell-1 {
-
-    position: absolute;
-    top: 120px;
-    left: 20%;
-    transform: translateX(-50%);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-}
-
-#cell-2 {
-
-    position: absolute;
-    top: 120px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-}
-
-#cell-3 {
-
-    position: absolute;
-    top: 120px;
-    left: 80%;
-    transform: translateX(-50%);
-
+.cell {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -76,28 +55,16 @@ button {
 }
 
 .coin {
-    border: 8px solid gold;
+    border: 24px solid gold;
     border-radius: 50%;
     background-color: goldenrod;
-    height: 80px;
-    width: 80px;
+    height: 180px;
+    width: 180px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: bold;
-    font-size: 24px;
-}
-
-#toss-button {
-    background-color: lightblue;
-}
-
-#toss-button:hover {
-    background-color: skyblue;
-}
-
-#toss-button:active {
-    background-color: lightblue;
+    font-size: 40px;
 }
 
 .table-wrapper {
@@ -127,6 +94,19 @@ th {
     background-color: #f4f4f4;
 }
 
-#test-row td {
+.tstr td {
     text-align: center;
+}
+
+.dice {
+    border: 24px solid lightgrey;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    height: 180px;
+    width: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 40px;
 }

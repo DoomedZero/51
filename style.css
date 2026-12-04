@@ -44,14 +44,14 @@ button {
     font-size: 24px;
 }
 
-.toss-button {
+#toss-button {
     background-color: lightblue;
 }
 
-.toss-button:hover {
+#toss-button:hover {
     background-color: skyblue;
 }
 
-.toss-button:active {
+#toss-button:active {
     background-color: lightblue;
 }

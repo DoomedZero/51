@@ -51,13 +51,13 @@ button {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+[data-column="2"] {
     gap: 24px;
 }
 
-.coin {
-    border: 24px solid gold;
-    border-radius: 50%;
-    background-color: goldenrod;
+.shape {
     height: 180px;
     width: 180px;
     display: flex;
@@ -65,6 +65,18 @@ button {
     align-items: center;
     font-weight: bold;
     font-size: 40px;
+}
+
+.coin {
+    border: 24px solid gold;
+    border-radius: 50%;
+    background-color: goldenrod;
+}
+
+.dice {
+    border: 24px solid lightgrey;
+    background-color: #f4f4f4;
+    border-radius: 8px;
 }
 
 .table-wrapper {
@@ -96,17 +108,4 @@ th {
 
 .tstr td {
     text-align: center;
-}
-
-.dice {
-    border: 24px solid lightgrey;
-    background-color: #f4f4f4;
-    border-radius: 8px;
-    height: 180px;
-    width: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 40px;
 }

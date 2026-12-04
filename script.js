@@ -19,15 +19,6 @@ function tossCoin(probability) {
     return result;
 }
 
-
-function updateCProb() {
-
-    const cells = document.querySelectorAll('.cpr');
-    cells.forEach((cell, index) => {
-        cell.textContent = (cCounts[index] / csno).toFixed(7);
-    })
-}
-
 function pushCLog(csno, num, res) {
 
     clogs.push({ csno, num, res });
@@ -43,6 +34,16 @@ function pushCLog(csno, num, res) {
     numCell.textContent = num.toFixed(7);
     resCell.textContent = res ? 'H' : 'T';
 
+    const wrapper = document.getElementById('tw1');
+    wrapper.scrollTop = wrapper.scrollHeight;
+}
+
+function updateCProb() {
+
+    const cells = document.querySelectorAll('.cpr');
+    cells.forEach((cell, index) => {
+        cell.textContent = (cCounts[index] / csno).toFixed(7);
+    })
 }
 
 tossButton.addEventListener('click', () => {
@@ -90,6 +91,9 @@ function pushDLog(dsno, num, res) {
     csnoCell.textContent = dsno;
     numCell.textContent = num.toFixed(7);
     resCell.textContent = res;
+
+    const wrapper = document.getElementById('tw2');
+    wrapper.scrollTop = wrapper.scrollHeight;
 }
 
 function updateDProb() {

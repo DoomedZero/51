@@ -8,6 +8,10 @@ body {
     font-family: "JetBrains Mono", monospace;
 }
 
+.math {
+    font-family: "Noto Sans Math", sans-serif;
+}
+
 button {
     all: unset;
     outline: revert;
@@ -31,10 +35,6 @@ button {
 
 .usn {
     user-select: none;
-}
-
-.math {
-    font-family: "Noto Sans Math", sans-serif;
 }
 
 .exp {

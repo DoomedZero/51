@@ -1,22 +1,55 @@
 const tossButton = document.getElementById('toss-button');
 const coin = document.getElementById('coin');
 
-function chance(probability){
+const logTable = document.getElementById('log-table');
+let logs = [];
+let sno = 0;
+
+function chance(probability) {
+
+    sno = sno + 1;
 
     const num = Math.random();
     console.log(num);
 
-    return num < probability;
-    
+    const result = num < probability;
+    console.log(result)
+
+    pushLog(sno, num, result);
+    console.log(logs);
+
+    return result;
+
+}
+
+function pushLog(sno, num, res) {
+
+    logs.push({ sno, num, res });
+
+    const tbody = document.getElementById('tbody');
+    console.log(tbody)
+
+    const newRow = tbody.insertRow(-1);
+    console.log(newRow)
+
+    const snoCell = newRow.insertCell(0);
+    const numCell = newRow.insertCell(1);
+    const resCell = newRow.insertCell(2);
+
+    snoCell.textContent = sno;
+    numCell.textContent = num;
+    resCell.textContent = res ? 'Head' : 'Tails';
+
 }
 
 tossButton.addEventListener('click', () => {
 
-    if (chance(0.50)) {
-        coin.textContent = 'H';
+    const testRow = document.getElementById('test-row');
+
+    if (testRow) {
+        testRow.remove();
     }
-    else {
-        coin.textContent = 'T';
-    }
+
+    coin.textContent = chance(0.50) ? 'H' : 'T';
 
 })

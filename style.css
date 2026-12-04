@@ -22,8 +22,7 @@ button {
 }
 
 .hero {
-    height: 90vh;
-    width: 100vw;
+    margin-top: 120px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -54,4 +53,25 @@ button {
 
 #toss-button:active {
     background-color: lightblue;
+}
+
+table {
+    border-collapse: collapse;
+    /* Merges double borders into a single line */
+    width: 380px;
+}
+
+th,
+td {
+    border: 1px solid #dddddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+#test-row td {
+    text-align: center;
 }

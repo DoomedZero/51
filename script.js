@@ -1,3 +1,46 @@
+
+const ctx = document.getElementById('probabilityChart').getContext('2d');
+
+// Initialize the chart
+const probChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [], // X-axis: Total tosses (1, 2, 3...)
+        datasets: [
+            {
+                label: 'Experimental Probability',
+                data: [], // Y-axis: Running average (Heads / Total)
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                borderWidth: 2,
+                pointRadius: 0, // Hides dots so large numbers of tosses look smooth
+                tension: 0.1
+            },
+            {
+                label: 'Theoretical Probability (0.5)',
+                data: [], // Y-axis: Always 0.5
+                borderColor: '#ef4444',
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: false
+            }
+        ]
+    },
+    options: {
+        animation: false, // Disabling animation makes rapid updates much faster
+        scales: {
+            x: {
+                title: { display: true, text: 'Number of Tosses' }
+            },
+            y: {
+                min: 0,
+                max: 1,
+                title: { display: true, text: 'Probability of Heads' }
+            }
+        }
+    }
+});
+
 const tossInput = document.getElementById('ctv');
 const tossButton = document.getElementById('toss-button');
 const coin = document.getElementById('coin');
@@ -31,6 +74,11 @@ function tossCoin() {
 
     pushCLog(csno, num, result);
     updateCProb();
+
+    const experimentalProb = cCounts[1] / csno;
+    probChart.data.labels.push(csno);
+    probChart.data.datasets[0].data.push(experimentalProb);
+    probChart.data.datasets[1].data.push(0.5);
 
     return result;
 }
@@ -66,6 +114,7 @@ function execCoin() {
     for (let i = 0; i < ctv; i++) {
         coin.textContent = tossCoin() ? 'H' : 'T';
     }
+    probChart.update();
 }
 
 tossButton.addEventListener('click', () => {

@@ -67,6 +67,8 @@ button {
 
 .cell {
     display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 
@@ -74,9 +76,11 @@ button {
     padding: 0;
 }
 
+[data-column="1"] {
+    gap: 100px;
+}
+
 [data-column="2"] {
-    flex-direction: column;
-    align-items: center;
     gap: 24px;
 }
 

@@ -109,11 +109,11 @@ function execCoin() {
 
     coin.textContent = lastresult ? 'H' : 'T';
     updateCProb();
-    renderRecentLogs(startIdx);
+    renderCoinLogs(startIdx);
     cpc.update();
 }
 
-function renderRecentLogs(startIdx) {
+function renderCoinLogs(startIdx) {
     const tbody = document.getElementById('ctbody');
     const fragment = document.createDocumentFragment();
 
@@ -178,30 +178,27 @@ function rollDice() {
     const result = index + 1;
     dCounts[index]++;
 
-    pushDLog(dsno, num, result);
-    updateDProb();
+    dlogs.push({ dsno, num, res:result });
 
     return result;
 }
 
-function pushDLog(dsno, num, res) {
+// function pushDLog(dsno, num, res) {
 
-    dlogs.push({ dsno, num, res });
+//     const tbody = document.getElementById('dtbody');
+//     const newRow = tbody.insertRow(-1);
 
-    const tbody = document.getElementById('dtbody');
-    const newRow = tbody.insertRow(-1);
+//     const csnoCell = newRow.insertCell(0);
+//     const numCell = newRow.insertCell(1);
+//     const resCell = newRow.insertCell(2);
 
-    const csnoCell = newRow.insertCell(0);
-    const numCell = newRow.insertCell(1);
-    const resCell = newRow.insertCell(2);
+//     csnoCell.textContent = dsno;
+//     numCell.textContent = num.toFixed(7);
+//     resCell.textContent = res;
 
-    csnoCell.textContent = dsno;
-    numCell.textContent = num.toFixed(7);
-    resCell.textContent = res;
-
-    const wrapper = document.getElementById('tw2');
-    wrapper.scrollTop = wrapper.scrollHeight;
-}
+//     const wrapper = document.getElementById('tw2');
+//     wrapper.scrollTop = wrapper.scrollHeight;
+// }
 
 function updateDProb() {
 
@@ -213,9 +210,42 @@ function updateDProb() {
 }
 
 function execDice() {
+
+    const startIdx = dlogs.length;
+    let lr;
+
     for (let i = 0; i < drv; i++) {
-        dice.textContent = rollDice();
+        lr = rollDice();
     }
+
+    dice.textContent = lr;
+    updateDProb();
+    renderDiceLogs(startIdx);
+}
+
+function renderDiceLogs(startIdx) {
+    const tbody = document.getElementById('dtbody');
+    const fragment = document.createDocumentFragment();
+
+    for (let i = startIdx; i < dlogs.length; i++) {
+        const { dsno, num, res } = dlogs[i];
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td>${dsno}</td>
+            <td>${num.toFixed(7)}</td>
+            <td>${res}</td>
+        `;
+        fragment.appendChild(newRow);
+    }
+
+    tbody.appendChild(fragment);
+
+    while (tbody.rows.length > 100) {
+        tbody.deleteRow(0);
+    }
+
+    const wrapper = document.getElementById('tw2');
+    wrapper.scrollTop = wrapper.scrollHeight;
 }
 
 rollButton.addEventListener('click', () => {

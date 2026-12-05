@@ -49,6 +49,65 @@ const cpc = new Chart(ctx, {
     }
 });
 
+const dctx = document.getElementById('diceProbabilityChart').getContext('2d');
+
+const dpc = new Chart(dctx, {
+    type: 'line',
+    data: {
+        labels: [],
+        datasets: [
+            {
+                label: 'Face 1', data: [], borderColor: 'rgba(37, 99, 235, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Face 2', data: [], borderColor: 'rgba(239, 68, 68, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Face 3', data: [], borderColor: 'rgba(245, 158, 11, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Face 4', data: [], borderColor: 'rgba(139, 92, 246, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Face 5', data: [], borderColor: 'rgba(6, 182, 212, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Face 6', data: [], borderColor: 'rgba(236, 72, 153, 0.85)',
+                borderWidth: 1.8, pointRadius: 0, tension: 0.1
+            },
+            {
+                label: 'Theoretical (1/6 ≈ 0.167)',
+                data: [],
+                borderColor: '#10b981',
+                borderDash: [10, 5],
+                borderDashOffset: 0,
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: false
+            }
+        ]
+    },
+    options: {
+        animation: false,
+        scales: {
+            x: {
+                title: { display: true, text: 'Number of Rolls' }
+            },
+            y: {
+                min: 0,
+                max: 1,
+                title: { display: true, text: 'Probability' }
+            }
+        }
+    }
+});
+
+
 const tossInput = document.getElementById('ctv');
 const tossButton = document.getElementById('toss-button');
 const coin = document.getElementById('coin');
@@ -178,27 +237,16 @@ function rollDice() {
     const result = index + 1;
     dCounts[index]++;
 
-    dlogs.push({ dsno, num, res:result });
+    dlogs.push({ dsno, num, res: result });
+
+    dpc.data.labels.push(dsno);
+    for (let i = 0; i < 6; i++) {
+        dpc.data.datasets[i].data.push(dCounts[i] / dsno);
+    }
+    dpc.data.datasets[6].data.push(1 / 6);
 
     return result;
 }
-
-// function pushDLog(dsno, num, res) {
-
-//     const tbody = document.getElementById('dtbody');
-//     const newRow = tbody.insertRow(-1);
-
-//     const csnoCell = newRow.insertCell(0);
-//     const numCell = newRow.insertCell(1);
-//     const resCell = newRow.insertCell(2);
-
-//     csnoCell.textContent = dsno;
-//     numCell.textContent = num.toFixed(7);
-//     resCell.textContent = res;
-
-//     const wrapper = document.getElementById('tw2');
-//     wrapper.scrollTop = wrapper.scrollHeight;
-// }
 
 function updateDProb() {
 
@@ -221,6 +269,7 @@ function execDice() {
     dice.textContent = lr;
     updateDProb();
     renderDiceLogs(startIdx);
+    dpc.update();
 }
 
 function renderDiceLogs(startIdx) {

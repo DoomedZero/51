@@ -63,12 +63,19 @@ tossButton.addEventListener('click', () => {
 // DICE
 //
 
+const diceInput = document.getElementById('drv')
 const rollButton = document.getElementById('roll-button');
 const dice = document.getElementById('dice');
 
 let dlogs = [];
 let dsno = 0;
 let dCounts = [0, 0, 0, 0, 0, 0];
+
+let drv = 1;
+
+diceInput.addEventListener('change', () => {
+    drv = diceInput.value
+})
 
 function rollDice() {
 
@@ -115,6 +122,8 @@ function updateDProb() {
 
 rollButton.addEventListener('click', () => {
 
-    dice.textContent = rollDice();
+    for (let i = 0; i < drv; i++) {
+        dice.textContent = rollDice();
+    }
 
 })

@@ -72,8 +72,7 @@ function tossCoin() {
     const result = num < 0.50 ? 0 : 1;
     cCounts[result]++;
 
-    pushCLog(csno, num, result);
-    updateCProb();
+    clogs.push({ csno, num, res:result });
 
     const experimentalProb = cCounts[1] / csno;
     probChart.data.labels.push(csno);
@@ -81,25 +80,6 @@ function tossCoin() {
     probChart.data.datasets[1].data.push(0.5);
 
     return result;
-}
-
-function pushCLog(csno, num, res) {
-
-    clogs.push({ csno, num, res });
-
-    const tbody = document.getElementById('ctbody');
-    const newRow = tbody.insertRow(-1);
-
-    const csnoCell = newRow.insertCell(0);
-    const numCell = newRow.insertCell(1);
-    const resCell = newRow.insertCell(2);
-
-    csnoCell.textContent = csno;
-    numCell.textContent = num.toFixed(7);
-    resCell.textContent = res ? 'H' : 'T';
-
-    const wrapper = document.getElementById('tw1');
-    wrapper.scrollTop = wrapper.scrollHeight;
 }
 
 function updateCProb() {
@@ -111,10 +91,43 @@ function updateCProb() {
 }
 
 function execCoin() {
+
+    const startIdx = clogs.length;
+    let lastresult = 0;
+
     for (let i = 0; i < ctv; i++) {
-        coin.textContent = tossCoin() ? 'H' : 'T';
+        lastresult = tossCoin();
     }
+
+    coin.textContent = lastresult? 'H' : 'T';
+    updateCProb();
+    renderRecentLogs(startIdx);
     probChart.update();
+}
+
+function renderRecentLogs(startIdx) {
+    const tbody = document.getElementById('ctbody');
+    const fragment = document.createDocumentFragment();
+
+    for (let i = startIdx; i < clogs.length; i++) {
+        const { csno, num, res } = clogs[i];
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td>${csno}</td>
+            <td>${num.toFixed(7)}</td>
+            <td>${res ? 'H' : 'T'}</td>
+        `;
+        fragment.appendChild(newRow);
+    }
+
+    tbody.appendChild(fragment);
+
+    while (tbody.rows.length > 100) {
+        tbody.deleteRow(0);
+    }
+
+    const wrapper = document.getElementById('tw1');
+    wrapper.scrollTop = wrapper.scrollHeight;
 }
 
 tossButton.addEventListener('click', () => {

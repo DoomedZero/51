@@ -1,7 +1,7 @@
 
-const ctx = document.getElementById('probabilityChart').getContext('2d');
+const ctx = document.getElementById('coinProbabilityChart').getContext('2d');
 
-const probChart = new Chart(ctx, {
+const cpc = new Chart(ctx, {
     type: 'line',
     data: {
         labels: [],
@@ -49,7 +49,6 @@ const probChart = new Chart(ctx, {
     }
 });
 
-
 const tossInput = document.getElementById('ctv');
 const tossButton = document.getElementById('toss-button');
 const coin = document.getElementById('coin');
@@ -83,10 +82,10 @@ function tossCoin() {
 
     clogs.push({ csno, num, res: result });
 
-    probChart.data.labels.push(csno);
-    probChart.data.datasets[0].data.push(cCounts[0] / csno);
-    probChart.data.datasets[1].data.push(cCounts[1] / csno);
-    probChart.data.datasets[2].data.push(0.5);
+    cpc.data.labels.push(csno);
+    cpc.data.datasets[0].data.push(cCounts[0] / csno);
+    cpc.data.datasets[1].data.push(cCounts[1] / csno);
+    cpc.data.datasets[2].data.push(0.5);
 
     return result;
 }
@@ -111,7 +110,7 @@ function execCoin() {
     coin.textContent = lastresult ? 'H' : 'T';
     updateCProb();
     renderRecentLogs(startIdx);
-    probChart.update();
+    cpc.update();
 }
 
 function renderRecentLogs(startIdx) {

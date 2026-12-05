@@ -12,6 +12,15 @@ tossInput.addEventListener('change', () => {
     ctv = tossInput.value;
 })
 
+tossInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        tossInput.blur();
+        execCoin();
+        tossInput.focus();
+    }
+})
+
 function tossCoin() {
 
     csno++;
@@ -53,10 +62,14 @@ function updateCProb() {
     })
 }
 
-tossButton.addEventListener('click', () => {
+function execCoin() {
     for (let i = 0; i < ctv; i++) {
         coin.textContent = tossCoin() ? 'H' : 'T';
     }
+}
+
+tossButton.addEventListener('click', () => {
+    execCoin();
 })
 
 //
@@ -75,6 +88,15 @@ let drv = 1;
 
 diceInput.addEventListener('change', () => {
     drv = diceInput.value
+})
+
+diceInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        diceInput.blur();
+        execDice();
+        diceInput.focus();
+    }
 })
 
 function rollDice() {
@@ -120,10 +142,14 @@ function updateDProb() {
     })
 }
 
-rollButton.addEventListener('click', () => {
-
+function execDice() {
     for (let i = 0; i < drv; i++) {
         dice.textContent = rollDice();
     }
+}
+
+rollButton.addEventListener('click', () => {
+
+    execDice();
 
 })

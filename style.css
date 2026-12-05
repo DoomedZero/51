@@ -6,26 +6,7 @@
 
 body {
     font-family: "JetBrains Mono", monospace;
-}
-
-header {
-    padding: 24px 48px;
-    display: flex;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-}
-
-a {
-    all: unset;
-    cursor: pointer;
-    border-bottom: 5px dotted transparent;
-    line-height: 1.1;
-    padding-bottom: 2px;
-}
-
-a:hover {
-    border-color: black;
+    padding: 30px;
 }
 
 .math {
@@ -57,31 +38,43 @@ button {
     user-select: none;
 }
 
+
 .exp {
-    padding-top: 9vh;
     height: 100vh;
-    display: flex;
-    justify-content: space-around;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(200px, 0.7fr) minmax(280px, 0.8fr);
+
+    gap: 32px;
     align-items: start;
 }
 
+/* All three columns */
 .cell {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-
-[data-row="1"] {
-    padding: 0;
-}
-
+/* First column: table and charts */
 [data-column="1"] {
-    gap: 100px;
+    gap: 50px;
+    min-width: 0;
 }
 
+/* Second column: experiment controls */
 [data-column="2"] {
     gap: 24px;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 800px;
+    height: 350px;
+    position: relative;
+    margin: auto;
 }
 
 .shape {
@@ -107,11 +100,10 @@ button {
 }
 
 .table-wrapper {
-    display: flex;
-    align-self: flex-start;
     max-height: 852px;
     overflow-y: auto;
-    width: fit-content;
+    width: 100%;
+    min-width: 0;
 }
 
 table {

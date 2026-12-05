@@ -7,30 +7,16 @@ const cpc = new Chart(ctx, {
         labels: [],
         datasets: [
             {
-                label: 'Heads (Experimental)',
-                data: [],
-                borderColor: '#2563eb',
-                borderWidth: 2,
-                pointRadius: 0,
-                tension: 0.1
+                label: 'Heads (Experimental)', data: [], borderColor: '#2563eb',
+                borderWidth: 2, pointRadius: 0, tension: 0.1
             },
             {
-                label: 'Tails (Experimental)',
-                data: [],
-                borderColor: '#ef4444',
-                borderWidth: 2,
-                pointRadius: 0,
-                tension: 0.1
+                label: 'Tails (Experimental)', data: [], borderColor: '#ef4444',
+                borderWidth: 2, pointRadius: 0, tension: 0.1
             },
             {
-                label: 'Theoretical (0.5)',
-                data: [],
-                borderColor: '#10b981',
-                borderDash: [10, 5],
-                borderDashOffset: 0,
-                borderWidth: 2,
-                pointRadius: 0,
-                fill: false
+                label: 'Theoretical (0.5)', data: [], borderColor: '#10b981',
+                borderDash: [10, 5], borderDashOffset: 0, borderWidth: 2, pointRadius: 0, fill: false
             }
         ]
     },

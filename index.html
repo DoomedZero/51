@@ -16,21 +16,12 @@
 
 <body>
 
-    <header>
-        <a href="index.html">
-            <h1>51</h1>
-        </a>
-        <a href="learn.html">
-            <h1>Learn</h1>
-        </a>
-    </header>
-
     <div class="exp usn" data-row="1">
 
+        <!-- COLUMN 1: Lookup + Charts -->
         <div class="cell" data-column="1">
 
             <table>
-
                 <thead>
                     <tr>
                         <th>Side</th>
@@ -48,30 +39,40 @@
                         <td class="cpr"></td>
                     </tr>
                 </tbody>
-
             </table>
 
-            <div style="width: 800px; max-width: 100%; margin: auto;">
+            <!-- Probability Chart -->
+            <div class="chart-container">
                 <canvas id="coinProbabilityChart"></canvas>
+            </div>
+
+            <!-- Frequency Chart -->
+            <div class="chart-container">
+                <canvas id="coinFrequencyChart"></canvas>
             </div>
 
         </div>
 
+
+        <!-- COLUMN 2: Experiment -->
         <div class="cell" data-column="2">
 
             <span class="coin shape" id="coin">?</span>
+
             <div>
                 <label for="ctv">Samples:</label>
                 <input type="number" class="si" id="ctv" name="coin-toss-value" min="1" max="100" step="1" value="1">
             </div>
+
             <button class="btn" id="toss-button">Toss</button>
 
         </div>
 
+
+        <!-- COLUMN 3: Experiment Log -->
         <div class="table-wrapper" id="tw1" data-column="3">
 
             <table>
-
                 <thead>
                     <tr>
                         <th>Sno</th>
@@ -80,17 +81,16 @@
                     </tr>
                 </thead>
 
-                <tbody id="ctbody">
-
-                </tbody>
-
+                <tbody id="ctbody"></tbody>
             </table>
+
         </div>
 
     </div>
 
     <div class="exp usn" data-row="2">
 
+        <!-- COLUMN 1: Lookup + Charts -->
         <div class="cell" data-column="1">
             <table>
 
@@ -130,12 +130,19 @@
 
             </table>
 
-            <div style="width: 800px; max-width: 100%; margin: auto;">
+            <!-- Probability Chart -->
+            <div class="chart-container">
                 <canvas id="diceProbabilityChart"></canvas>
             </div>
 
+            <!-- Frequency Chart -->
+            <div class="chart-container">
+                <canvas id="diceFrequencyChart"></canvas>
+            </div>
 
         </div>
+
+        <!-- COLUMN 2: Experiment -->
 
         <div class="cell" data-column="2">
 
@@ -147,6 +154,8 @@
             <button class="btn" id="roll-button">Roll</button>
 
         </div>
+
+        <!-- COLUMN 3: Experiment Log -->
 
         <div class="cell table-wrapper" id="tw2" data-column="3">
 
@@ -169,7 +178,7 @@
 
     </div>
 
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 

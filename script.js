@@ -49,9 +49,9 @@ const cpc = new Chart(ctx, {
     }
 });
 
-const dctx = document.getElementById('diceProbabilityChart').getContext('2d');
+const dtx = document.getElementById('diceProbabilityChart').getContext('2d');
 
-const dpc = new Chart(dctx, {
+const dpc = new Chart(dtx, {
     type: 'line',
     data: {
         labels: [],

@@ -1,25 +1,33 @@
 
 const ctx = document.getElementById('probabilityChart').getContext('2d');
 
-// Initialize the chart
 const probChart = new Chart(ctx, {
     type: 'line',
     data: {
-        labels: [], // X-axis: Total tosses (1, 2, 3...)
+        labels: [],
         datasets: [
             {
-                label: 'Experimental Probability',
-                data: [], // Y-axis: Running average (Heads / Total)
+                label: 'Heads (Experimental)',
+                data: [],
                 borderColor: '#2563eb',
-                backgroundColor: 'rgba(37, 99, 235, 0.1)',
                 borderWidth: 2,
-                pointRadius: 0, // Hides dots so large numbers of tosses look smooth
+                pointRadius: 0,
                 tension: 0.1
             },
             {
-                label: 'Theoretical Probability (0.5)',
-                data: [], // Y-axis: Always 0.5
+                label: 'Tails (Experimental)',
+                data: [],
                 borderColor: '#ef4444',
+                borderWidth: 2,
+                pointRadius: 0,
+                tension: 0.1
+            },
+            {
+                label: 'Theoretical (0.5)',
+                data: [],
+                borderColor: '#10b981',
+                borderDash: [10, 5],
+                borderDashOffset: 0,
                 borderWidth: 2,
                 pointRadius: 0,
                 fill: false
@@ -27,7 +35,7 @@ const probChart = new Chart(ctx, {
         ]
     },
     options: {
-        animation: false, // Disabling animation makes rapid updates much faster
+        animation: false,
         scales: {
             x: {
                 title: { display: true, text: 'Number of Tosses' }
@@ -35,11 +43,12 @@ const probChart = new Chart(ctx, {
             y: {
                 min: 0,
                 max: 1,
-                title: { display: true, text: 'Probability of Heads' }
+                title: { display: true, text: 'Probability' }
             }
         }
     }
 });
+
 
 const tossInput = document.getElementById('ctv');
 const tossButton = document.getElementById('toss-button');
@@ -72,12 +81,12 @@ function tossCoin() {
     const result = num < 0.50 ? 0 : 1;
     cCounts[result]++;
 
-    clogs.push({ csno, num, res:result });
+    clogs.push({ csno, num, res: result });
 
-    const experimentalProb = cCounts[1] / csno;
     probChart.data.labels.push(csno);
-    probChart.data.datasets[0].data.push(experimentalProb);
-    probChart.data.datasets[1].data.push(0.5);
+    probChart.data.datasets[0].data.push(cCounts[0] / csno);
+    probChart.data.datasets[1].data.push(cCounts[1] / csno);
+    probChart.data.datasets[2].data.push(0.5);
 
     return result;
 }
@@ -99,7 +108,7 @@ function execCoin() {
         lastresult = tossCoin();
     }
 
-    coin.textContent = lastresult? 'H' : 'T';
+    coin.textContent = lastresult ? 'H' : 'T';
     updateCProb();
     renderRecentLogs(startIdx);
     probChart.update();

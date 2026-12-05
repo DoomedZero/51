@@ -109,7 +109,7 @@ button {
 .table-wrapper {
     display: flex;
     align-self: flex-start;
-    max-height: 426px;
+    max-height: 852px;
     overflow-y: auto;
     width: fit-content;
 }

@@ -6,6 +6,12 @@ let clogs = [];
 let csno = 0;
 let cCounts = [0, 0];
 
+let ctv = 1;
+
+tossInput.addEventListener('change', () => {
+    ctv = tossInput.value;
+})
+
 function tossCoin() {
 
     csno++;
@@ -48,8 +54,9 @@ function updateCProb() {
 }
 
 tossButton.addEventListener('click', () => {
-
-    coin.textContent = tossCoin() ? 'H' : 'T';
+    for (let i = 0; i < ctv; i++) {
+        coin.textContent = tossCoin() ? 'H' : 'T';
+    }
 })
 
 //

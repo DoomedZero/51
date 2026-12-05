@@ -1,3 +1,4 @@
+const tossInput = document.getElementById('ctv');
 const tossButton = document.getElementById('toss-button');
 const coin = document.getElementById('coin');
 
@@ -5,12 +6,12 @@ let clogs = [];
 let csno = 0;
 let cCounts = [0, 0];
 
-function tossCoin(probability) {
+function tossCoin() {
 
     csno++;
 
     const num = Math.random();
-    const result = num < probability ? 0 : 1;
+    const result = num < 0.50 ? 0 : 1;
     cCounts[result]++;
 
     pushCLog(csno, num, result);
@@ -48,7 +49,7 @@ function updateCProb() {
 
 tossButton.addEventListener('click', () => {
 
-    coin.textContent = tossCoin(0.50) ? 'H' : 'T';
+    coin.textContent = tossCoin() ? 'H' : 'T';
 })
 
 //

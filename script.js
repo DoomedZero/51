@@ -45,10 +45,10 @@ const cfc = new Chart(freqCtx, {
         labels: ['Heads', 'Tails'],
         datasets: [{
             label: 'Total Count',
-            data: [], // Matches cCounts[0] and cCounts[1]
+            data: [], 
             backgroundColor: [
-                'rgba(37, 99, 235, 0.7)', // Blue for Heads
-                'rgba(239, 68, 68, 0.7)'  // Red for Tails
+                'rgba(37, 99, 235, 0.7)',
+                'rgba(239, 68, 68, 0.7)'  
             ],
             borderColor: ['#2563eb', '#ef4444'],
             borderWidth: 2
@@ -59,12 +59,12 @@ const cfc = new Chart(freqCtx, {
         scales: {
             y: {
                 beginAtZero: true,
-                ticks: { precision: 0 }, // Keeps counts as whole numbers
+                ticks: { precision: 0 }, 
                 title: { display: true, text: 'Frequency (Count)' }
             }
         },
         plugins: {
-            legend: { display: false } // Hidden since X-axis already labels Heads/Tails
+            legend: { display: false } 
         },
         responsive: true,
         maintainAspectRatio: false
@@ -140,22 +140,14 @@ const dfc = new Chart(dFreqCtx, {
         labels: ['Face 1', 'Face 2', 'Face 3', 'Face 4', 'Face 5', 'Face 6'],
         datasets: [{
             label: 'Roll Count',
-            data: [], // Matches dCounts[0..5]
+            data: [],
             backgroundColor: [
-                'rgba(37, 99, 235, 0.7)',  // Face 1 (Blue)
-                'rgba(239, 68, 68, 0.7)',  // Face 2 (Red)
-                'rgba(245, 158, 11, 0.7)', // Face 3 (Amber)
-                'rgba(139, 92, 246, 0.7)', // Face 4 (Purple)
-                'rgba(6, 182, 212, 0.7)',  // Face 5 (Cyan)
-                'rgba(236, 72, 153, 0.7)'  // Face 6 (Pink)
+                'rgba(37, 99, 235, 0.7)',  'rgba(239, 68, 68, 0.7)',  'rgba(245, 158, 11, 0.7)', 
+                'rgba(139, 92, 246, 0.7)', 'rgba(6, 182, 212, 0.7)',  'rgba(236, 72, 153, 0.7)'  
             ],
             borderColor: [
-                'rgba(37, 99, 235, 1)',
-                'rgba(239, 68, 68, 1)',
-                'rgba(245, 158, 11, 1)',
-                'rgba(139, 92, 246, 1)',
-                'rgba(6, 182, 212, 1)',
-                'rgba(236, 72, 153, 1)'
+                'rgba(37, 99, 235, 1)', 'rgba(239, 68, 68, 1)', 'rgba(245, 158, 11, 1)',
+                'rgba(139, 92, 246, 1)', 'rgba(6, 182, 212, 1)', 'rgba(236, 72, 153, 1)'
             ],
             borderWidth: 2
         }]
@@ -168,12 +160,12 @@ const dfc = new Chart(dFreqCtx, {
             },
             y: {
                 beginAtZero: true,
-                ticks: { precision: 0 }, // Keeps counts as whole numbers
+                ticks: { precision: 0 },
                 title: { display: true, text: 'Frequency (Count)' }
             }
         },
         plugins: {
-            legend: { display: false } // Hidden since X-axis labels each face
+            legend: { display: false }
         },
         responsive: true,
         maintainAspectRatio: false
@@ -277,9 +269,7 @@ tossButton.addEventListener('click', () => {
     execCoin();
 })
 
-//
-// DICE
-//
+//Dice
 
 const diceInput = document.getElementById('drv')
 const rollButton = document.getElementById('roll-button');

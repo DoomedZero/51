@@ -19,11 +19,11 @@ experience the Law of large numbers:
 7. Simple look up table for probability
 
 ## How/Why I made it?
-- I was watching a video on superdeterminism and probabilities and opened my textbook and just realised-
+- I was watching a video on superdeterminism & probabilities and my thoughts led me to realize-
 "Coin has unfair advantage of landing on the same side - 51%"
 thus the name- 51- Experimental Probability.
-- Now i just made a coin flip simulator then I just wanted to make some graphs- to make it look cool
-and when I started writing README, I got the idea for "Law of large numbers" on my own- thus the graphs
+- Now I just made a coin flip simulator then I wanted to make some graphs- to make it look cool
+and when I started writing README, I got the idea for "Law of large numbers"- thus the graphs
 
 ## Tech Stack
 - HTML, CSS, JS(Vanilla), Chart.JS

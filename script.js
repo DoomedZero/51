@@ -31,9 +31,46 @@ const cpc = new Chart(ctx, {
                 max: 1,
                 title: { display: true, text: 'Probability' }
             }
-        }
+        },
+        responsive: true,
+        maintainAspectRatio: false
     }
 });
+
+const freqCtx = document.getElementById('coinFrequencyChart').getContext('2d');
+
+const cfc = new Chart(freqCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Heads', 'Tails'],
+        datasets: [{
+            label: 'Total Count',
+            data: [], // Matches cCounts[0] and cCounts[1]
+            backgroundColor: [
+                'rgba(37, 99, 235, 0.7)', // Blue for Heads
+                'rgba(239, 68, 68, 0.7)'  // Red for Tails
+            ],
+            borderColor: ['#2563eb', '#ef4444'],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        animation: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { precision: 0 }, // Keeps counts as whole numbers
+                title: { display: true, text: 'Frequency (Count)' }
+            }
+        },
+        plugins: {
+            legend: { display: false } // Hidden since X-axis already labels Heads/Tails
+        },
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
 
 const dtx = document.getElementById('diceProbabilityChart').getContext('2d');
 
@@ -89,9 +126,60 @@ const dpc = new Chart(dtx, {
                 max: 1,
                 title: { display: true, text: 'Probability' }
             }
-        }
+        },
+        responsive: true,
+        maintainAspectRatio: false
     }
 });
+
+const dFreqCtx = document.getElementById('diceFrequencyChart').getContext('2d');
+
+const dfc = new Chart(dFreqCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Face 1', 'Face 2', 'Face 3', 'Face 4', 'Face 5', 'Face 6'],
+        datasets: [{
+            label: 'Roll Count',
+            data: [], // Matches dCounts[0..5]
+            backgroundColor: [
+                'rgba(37, 99, 235, 0.7)',  // Face 1 (Blue)
+                'rgba(239, 68, 68, 0.7)',  // Face 2 (Red)
+                'rgba(245, 158, 11, 0.7)', // Face 3 (Amber)
+                'rgba(139, 92, 246, 0.7)', // Face 4 (Purple)
+                'rgba(6, 182, 212, 0.7)',  // Face 5 (Cyan)
+                'rgba(236, 72, 153, 0.7)'  // Face 6 (Pink)
+            ],
+            borderColor: [
+                'rgba(37, 99, 235, 1)',
+                'rgba(239, 68, 68, 1)',
+                'rgba(245, 158, 11, 1)',
+                'rgba(139, 92, 246, 1)',
+                'rgba(6, 182, 212, 1)',
+                'rgba(236, 72, 153, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        animation: false,
+        scales: {
+            x: {
+                title: { display: true, text: 'Dice Face' }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { precision: 0 }, // Keeps counts as whole numbers
+                title: { display: true, text: 'Frequency (Count)' }
+            }
+        },
+        plugins: {
+            legend: { display: false } // Hidden since X-axis labels each face
+        },
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
 
 
 const tossInput = document.getElementById('ctv');
@@ -156,6 +244,8 @@ function execCoin() {
     updateCProb();
     renderCoinLogs(startIdx);
     cpc.update();
+    cfc.data.datasets[0].data = [cCounts[0], cCounts[1]];
+    cfc.update();
 }
 
 function renderCoinLogs(startIdx) {
@@ -256,6 +346,8 @@ function execDice() {
     updateDProb();
     renderDiceLogs(startIdx);
     dpc.update();
+    dfc.data.datasets[0].data = [...dCounts];
+    dfc.update();
 }
 
 function renderDiceLogs(startIdx) {

@@ -38,10 +38,7 @@ button {
     user-select: none;
 }
 
-
 .exp {
-    height: 100vh;
-
     display: grid;
 
     grid-template-columns:
@@ -59,13 +56,13 @@ button {
 }
 
 /* First column: table and charts */
-[data-column="1"] {
+.exp > [data-column="1"] {
     gap: 50px;
     min-width: 0;
 }
 
 /* Second column: experiment controls */
-[data-column="2"] {
+.exp > [data-column="2"] {
     gap: 24px;
 }
 
@@ -75,6 +72,11 @@ button {
     height: 350px;
     position: relative;
     margin: auto;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
 }
 
 .shape {
@@ -100,17 +102,22 @@ button {
 }
 
 .table-wrapper {
-    max-height: 852px;
+    max-height: calc(100vh - 60px);
     overflow-y: auto;
     width: 100%;
     min-width: 0;
 }
 
-table {
+/* Lookup tables */
+[data-column="1"] table {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Log tables */
+.table-wrapper table {
     width: 100%;
     min-width: 400px;
-    border-collapse: separate;
-    border-spacing: 0;
 }
 
 th,

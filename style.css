@@ -39,6 +39,7 @@ button {
 }
 
 .exp {
+    height: 100vh;
     display: grid;
 
     grid-template-columns:
@@ -64,6 +65,14 @@ button {
 /* Second column: experiment controls */
 .exp > [data-column="2"] {
     gap: 24px;
+}
+
+.exp > [data-column="2"] > table{
+    margin-top: 60px;
+}
+
+[data-row="2"] {
+    padding-top: 60px;
 }
 
 .chart-container {

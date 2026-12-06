@@ -18,8 +18,33 @@
 
     <div class="exp usn" data-row="1">
 
-        <!-- COLUMN 1: Lookup + Charts -->
+        <!-- COLUMN 1: Charts -->
         <div class="cell" data-column="1">
+
+            <!-- Probability Chart -->
+            <div class="chart-container">
+                <canvas id="coinProbabilityChart"></canvas>
+            </div>
+
+            <!-- Frequency Chart -->
+            <div class="chart-container">
+                <canvas id="coinFrequencyChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- COLUMN 2: Experiment + Lookup -->
+        <div class="cell" data-column="2">
+
+            <span class="coin shape" id="coin">?</span>
+
+            <div>
+                <label for="ctv">Samples:</label>
+                <input type="number" class="si" id="ctv" name="coin-toss-value" min="1" max="100" step="1" value="1">
+            </div>
+
+            <button class="btn" id="toss-button">Toss</button>
 
             <table>
                 <thead>
@@ -40,31 +65,6 @@
                     </tr>
                 </tbody>
             </table>
-
-            <!-- Probability Chart -->
-            <div class="chart-container">
-                <canvas id="coinProbabilityChart"></canvas>
-            </div>
-
-            <!-- Frequency Chart -->
-            <div class="chart-container">
-                <canvas id="coinFrequencyChart"></canvas>
-            </div>
-
-        </div>
-
-
-        <!-- COLUMN 2: Experiment -->
-        <div class="cell" data-column="2">
-
-            <span class="coin shape" id="coin">?</span>
-
-            <div>
-                <label for="ctv">Samples:</label>
-                <input type="number" class="si" id="ctv" name="coin-toss-value" min="1" max="100" step="1" value="1">
-            </div>
-
-            <button class="btn" id="toss-button">Toss</button>
 
         </div>
 
@@ -90,8 +90,32 @@
 
     <div class="exp usn" data-row="2">
 
-        <!-- COLUMN 1: Lookup + Charts -->
+        <!-- COLUMN 1: Charts -->
         <div class="cell" data-column="1">
+
+            <!-- Probability Chart -->
+            <div class="chart-container">
+                <canvas id="diceProbabilityChart"></canvas>
+            </div>
+
+            <!-- Frequency Chart -->
+            <div class="chart-container">
+                <canvas id="diceFrequencyChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- COLUMN 2: Experiment + Lookup -->
+
+        <div class="cell" data-column="2">
+
+            <span class="dice shape" id="dice">?</span>
+            <div>
+                <label for="drv">Samples:</label>
+                <input type="number" class="si" id="drv" name="dice-roll-value" min="1" max="100" step="1" value="1">
+            </div>
+            <button class="btn" id="roll-button">Roll</button>
+
             <table>
 
                 <thead>
@@ -130,29 +154,6 @@
 
             </table>
 
-            <!-- Probability Chart -->
-            <div class="chart-container">
-                <canvas id="diceProbabilityChart"></canvas>
-            </div>
-
-            <!-- Frequency Chart -->
-            <div class="chart-container">
-                <canvas id="diceFrequencyChart"></canvas>
-            </div>
-
-        </div>
-
-        <!-- COLUMN 2: Experiment -->
-
-        <div class="cell" data-column="2">
-
-            <span class="dice shape" id="dice">?</span>
-            <div>
-                <label for="drv">Samples:</label>
-                <input type="number" class="si" id="drv" name="dice-roll-value" min="1" max="100" step="1" value="1">
-            </div>
-            <button class="btn" id="roll-button">Roll</button>
-
         </div>
 
         <!-- COLUMN 3: Experiment Log -->
@@ -178,7 +179,7 @@
 
     </div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
